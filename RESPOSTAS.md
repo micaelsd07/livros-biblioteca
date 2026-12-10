@@ -243,4 +243,4 @@ Ferramentas usadas: Claude (Claude Code, da Anthropic).
 
 Para quê: montar a estrutura do projeto com Vue 3, Vite, Router e Pinia, escrever os componentes, a store, o CSS e o vercel.json, e ajudar a achar e corrigir os 5 problemas da Parte 3.
 
-O que eu conferi ou mudei no que a IA gerou: PREENCHA COM SUAS PALAVRAS.
+O que eu conferi ou mudei no que a IA gerou: Conferi os códigos junto com a IA e fui lendo cada parte para entender como funciona, principalmente a store, o CardItem, a listagem e as rotas. Depois rodei o projeto e testei a página inteira: os botões de marcar como emprestado e devolvido, o filtro por gênero, o cadastro com o título vazio e com o título preenchido, e as rotas /item/2, /item/999, /abc e /parte3. Também testei no modo celular, em 360 px, e em tela grande, em 1280 px, para ver se a lista muda de 1 coluna para mais colunas e se não aparece rolagem horizontal. Na Parte 3 corrigi os 5 problemas olhando o erro no console depois de cada correção.
