@@ -2,8 +2,8 @@
 
 Atividade de Recuperação — Frameworks Front-End (Vue.js) · 2º ADS · Prof. Wesley Fioreze
 
-- **Nome:** SEU NOME AQUI
-- **RA:** SEU RA AQUI (termina em 3)
+- **Nome:** Micael Silva Domiciano
+- **RA:** 26180663
 - **Tema:** Livros da biblioteca (titulo, autor, genero, emprestado; filtro por genero)
 - **Repositório (GitHub):** COLE AQUI O LINK DO REPOSITÓRIO
 - **Site (Vercel):** COLE AQUI O LINK DO SITE
