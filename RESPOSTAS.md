@@ -1,19 +1,24 @@
-# Respostas — Recuperação de Frameworks Front-End
+# Respostas: Recuperação de Frameworks Front-End
 
-- **Nome:** Micael Silva Domiciano
-- **RA:** 26180663
-- **Tema:** Livros da biblioteca
-- **Repositório (GitHub):** COLE AQUI O LINK DO REPOSITÓRIO
-- **Site (Vercel):** https://livros-biblioteca.vercel.app
+Nome: Micael Silva Domiciano
+
+RA: 26180663
+
+Tema: Livros da biblioteca
+
+Repositório (GitHub): https://github.com/micaelsd07/livros-biblioteca
+
+Site (Vercel): https://livros-biblioteca.vercel.app
 
 ---
 
-## Parte 1 — Teórica
+## Parte 1: Teórica
 
-### Questão 1 — computed
-**Explicação:** Um `computed` é um valor calculado a partir de outros dados reativos. O Vue descobre sozinho de quais dados ele depende e só recalcula quando algum deles muda; enquanto nada muda, devolve o resultado guardado. Se eu guardasse o filtro em outra `ref`, teria que lembrar de atualizá-la toda vez que a lista ou o gênero escolhido mudasse (inclusive ao marcar um livro como emprestado ou cadastrar um novo). Se eu esquecesse um desses pontos, a tela mostraria dados velhos. Com `computed`, a lista filtrada nunca fica fora de sincronia.
+### Questão 1: computed
 
-**No meu projeto:** `src/views/ListaView.vue`
+**Explicação:** O computed é um valor que o Vue calcula a partir de outros dados. Ele sabe sozinho de quais dados depende e só calcula de novo quando um deles muda. Se eu guardasse o resultado do filtro em outra ref, eu ia ter que atualizar ela na mão toda vez que a lista ou o gênero mudasse, e se eu esquecesse de algum lugar a tela ficava com dado velho. Com o computed isso acontece sozinho.
+
+**No meu projeto:** arquivo src/views/ListaView.vue
 
 ```vue
 const filtrados = computed(() =>
@@ -23,12 +28,13 @@ const filtrados = computed(() =>
 )
 ```
 
-Esse trecho devolve todos os livros quando o select está em "Todos"; caso contrário, só os livros do gênero escolhido. Ele depende de `generoSelecionado` e de `store.livros`, então se atualiza sozinho. O `v-for` e o texto "Mostrando X de Y itens" usam `filtrados`.
+Esse código mostra todos os livros quando o select está em "Todos". Se escolher um gênero, mostra só os livros daquele gênero. O v-for e o texto "Mostrando X de Y itens" usam essa lista.
 
-### Questão 2 — props e eventos
-**Explicação:** "Props descem, eventos sobem" significa que o pai passa dados para o filho por props, e o filho avisa o pai de que algo aconteceu emitindo um evento. O filho não deve alterar a prop porque ela pertence ao pai: se o card mudasse o item diretamente, o dado seria modificado em um lugar sem o pai saber, o fluxo de dados ficaria confuso e o Vue ainda mostraria aviso. Por isso o `CardItem` só emite `alternar` com o id, e quem realmente muda o dado é a store, chamada pelo pai.
+### Questão 2: props e eventos
 
-**No meu projeto:** `src/components/CardItem.vue`
+**Explicação:** Props descem e eventos sobem quer dizer que o pai manda os dados para o filho pela prop, e o filho avisa o pai quando acontece algo emitindo um evento. O card não pode mudar a prop porque o dado é do pai. Se o filho mudasse, o pai nem ficaria sabendo e ia virar bagunça. Por isso o CardItem só emite o evento alternar com o id, e quem muda o dado de verdade é a store, chamada pelo pai.
+
+**No meu projeto:** arquivo src/components/CardItem.vue
 
 ```vue
 const props = defineProps({
@@ -41,11 +47,13 @@ const props = defineProps({
 const emit = defineEmits(['alternar'])
 ```
 
+O botão que emite o evento, também no CardItem.vue:
+
 ```vue
 <button type="button" class="botao" @click="emit('alternar', props.item.id)">
 ```
 
-E em `src/views/ListaView.vue`, o pai escuta o evento:
+No arquivo src/views/ListaView.vue o pai escuta o evento:
 
 ```vue
 <CardItem
@@ -56,33 +64,31 @@ E em `src/views/ListaView.vue`, o pai escuta o evento:
 />
 ```
 
-O card recebe o livro pela prop `item` e, ao clicar no botão, emite `alternar` com o id. O pai trata o evento chamando a ação `alternar` da store.
+O card recebe o livro na prop item. Quando clica no botão, ele emite alternar com o id e o pai chama a ação alternar da store.
 
-### Questão 3 — Pinia
-**Explicação:** Pinia é uma biblioteca de estado global do Vue. Uma store guarda dados que várias partes do app precisam ver e alterar, e todas enxergam o mesmo estado. Uma `ref` dentro de uma página só existe nela e é perdida quando a página é desmontada. Com a store, a lista é carregada uma vez e fica compartilhada, sem refazer o fetch a cada troca de rota.
+### Questão 3: Pinia
 
-**No meu projeto:** a lista de livros fica na store `src/stores/livros.js`, e três páginas usam essa mesma store:
+**Explicação:** O Pinia guarda dados que várias páginas precisam usar. Todas as páginas enxergam o mesmo dado. Uma ref dentro de uma página só existe naquela página. Com a store a lista é carregada uma vez e as páginas dividem ela, sem precisar buscar de novo.
 
-- `ListaView.vue`: mostra, filtra e alterna os livros;
-- `NovoView.vue`: chama `adicionar` para incluir um livro novo;
-- `DetalheView.vue`: procura o livro pelo id na lista da store.
+**No meu projeto:** a lista de livros fica na store src/stores/livros.js. Quem usa a store é a ListaView (mostra e filtra os livros), a NovoView (adiciona livro) e a DetalheView (procura o livro pelo id). O problema que isso resolve é que um livro cadastrado em /novo aparece na lista, e um livro marcado como emprestado na lista aparece emprestado no detalhe. Se cada página tivesse a sua própria ref, os dados não iam bater.
 
-O problema resolvido: um livro cadastrado em `/novo` aparece na lista em `/`, e um livro marcado como emprestado na lista aparece como emprestado no detalhe. Com uma `ref` local em cada página, cada uma teria sua própria cópia e os dados não bateriam.
+Em cada uma dessas páginas eu pego a store assim:
 
 ```js
 const store = useLivrosStore()
 ```
 
-Uma `ref` local é suficiente para dados que só importam a uma tela, como o gênero escolhido no filtro, que só a `ListaView` usa (`src/views/ListaView.vue`):
+Uma ref local já basta para um dado que só uma tela usa, como o gênero escolhido no filtro, que só a ListaView precisa (src/views/ListaView.vue):
 
 ```js
 const generoSelecionado = ref('Todos')
 ```
 
-### Questão 4 — rotas e publicação
-**Explicação:** O Vue Router faz o app ser uma página só (SPA): o navegador carrega o `index.html` uma vez e o JavaScript decide qual componente mostrar de acordo com o endereço. Para `/item/2`, o router entra na rota `/item/:id` e entrega o `2` em `route.params.id`. Para `/item/999`, a mesma rota abre, mas nenhum livro tem esse id e aparece "Item não encontrado". Para `/abc`, nenhuma rota combina e a rota curinga mostra a página 404. O `vercel.json` é necessário porque, ao digitar `/item/2` direto, o navegador pede esse caminho ao servidor, que não tem um arquivo com esse nome e responderia 404. A regra de rewrite manda todo caminho para o `index.html`, e aí o router assume.
+### Questão 4: rotas e publicação
 
-**No meu projeto:** `src/router/index.js`
+**Explicação:** O site é uma página só e o Vue Router decide qual tela mostrar de acordo com o endereço. Em /item/2 a rota /item/:id abre e o número 2 fica em route.params.id. Em /item/999 a mesma rota abre, mas não existe livro com esse id, então aparece "Item não encontrado". Em /abc nenhuma rota combina e cai na rota que pega tudo, que mostra a página 404. O vercel.json é preciso porque quando digito /item/2 direto no navegador, ele pede esse caminho para o servidor, e o servidor não tem arquivo com esse nome e daria erro 404. O vercel.json manda qualquer caminho para o index.html e aí o router resolve.
+
+**No meu projeto:** arquivo src/router/index.js
 
 ```js
 { path: '/item/:id', name: 'detalhe', component: DetalheView },
@@ -90,19 +96,19 @@ const generoSelecionado = ref('Todos')
 { path: '/:pathMatch(.*)*', name: 'nao-encontrado', component: NaoEncontradoView },
 ```
 
-`src/views/DetalheView.vue` encontra o item a partir do endereço:
+No arquivo src/views/DetalheView.vue a página acha o livro pelo id do endereço:
 
 ```js
 const livro = computed(() => store.livros.find((l) => l.id === Number(route.params.id)))
 ```
 
-e mostra "Item não encontrado" quando `livro` é `undefined`:
+E quando não acha o livro mostra isso:
 
 ```vue
 <p v-else>Item não encontrado</p>
 ```
 
-`vercel.json`:
+Arquivo vercel.json:
 
 ```json
 {
@@ -110,12 +116,13 @@ e mostra "Item não encontrado" quando `livro` é `undefined`:
 }
 ```
 
-Resultado: `/item/2` mostra "O Hobbit", `/item/999` mostra "Item não encontrado" e `/abc` mostra a página 404.
+Então /item/2 mostra o livro O Hobbit, /item/999 mostra "Item não encontrado" e /abc mostra a página 404.
 
-### Questão 5 — fetch e estados da tela
-**Explicação:** `fetch` devolve uma Promise, e `await` faz a função esperar essa Promise terminar antes de seguir para a próxima linha. `resposta.json()` também devolve uma Promise, porque ler o corpo da resposta leva tempo. Sem o `await` nele, `livros.value` receberia a Promise e não o array de livros; a lista ficaria quebrada (o `filter` e o `v-for` não funcionam em uma Promise). Para o carregamento, uso `carregando`, que fica `true` durante a busca. Para o erro, uso `try/catch` e a ref `erro`, que guarda a mensagem mostrada na tela.
+### Questão 5: fetch e estados da tela
 
-**No meu projeto:** `src/stores/livros.js`
+**Explicação:** O fetch devolve uma promessa, e o await faz o código esperar ela terminar antes de ir para a próxima linha. O resposta.json() também devolve uma promessa, porque ler o corpo leva um tempo. Se eu tirasse o await dele, o livros.value ia receber a promessa e não a lista de livros, e o filter e o v-for não iam funcionar. Para o carregamento eu uso a variável carregando, que fica true enquanto busca. Para o erro eu uso try e catch e guardo a mensagem na variável erro.
+
+**No meu projeto:** arquivo src/stores/livros.js
 
 ```js
 async function buscar() {
@@ -134,26 +141,30 @@ async function buscar() {
 }
 ```
 
-E em `src/views/ListaView.vue` a tela reage a esses estados:
+No arquivo src/views/ListaView.vue a tela mostra cada estado:
 
 ```vue
 <p v-if="store.carregando">Carregando...</p>
 <p v-else-if="store.erro" class="erro" role="alert">{{ store.erro }}</p>
 ```
 
-Enquanto busca aparece "Carregando..."; se o fetch falhar (rede ou status diferente de 200), cai no `catch` e aparece a mensagem de erro. O `finally` desliga o carregamento nos dois casos.
+Enquanto busca aparece "Carregando...". Se o fetch der erro, cai no catch e aparece a mensagem de erro. O finally desliga o carregando nos dois casos.
 
 ---
 
-## Parte 3 — Código pronto
+## Parte 3: Código pronto
 
-Corrigi um problema por vez, rodando o projeto e olhando a tela e o console (F12) depois de cada correção. As linhas abaixo são as do arquivo original. O arquivo corrigido está em `src/views/MuralAdocao.vue`.
+Corrigi um problema de cada vez, rodando o projeto e olhando a tela e o console depois de cada correção. As linhas são do arquivo original. O arquivo corrigido está em src/views/MuralAdocao.vue.
 
 ### Problema 1
-- **Linha:** 42
-- **O que observei** (tela e console): a tela ficou em branco. Console: `Property "animal" was accessed during render but is not defined on instance` e `Uncaught TypeError: Cannot read properties of undefined (reading 'disponivel')`.
-- **Causa:** `v-if` e `v-for` no mesmo elemento. No Vue 3 o `v-if` é avaliado antes do `v-for`, então `animal` ainda não existe quando `animal.disponivel` é lido.
-- **Correção:** tirei o `v-if` do `<li>` e passei o filtro de disponíveis para o `computed`.
+
+Linha: 42
+
+O que observei: a tela ficou em branco. No console deu "Property "animal" was accessed during render but is not defined on instance" e "Uncaught TypeError: Cannot read properties of undefined (reading 'disponivel')".
+
+Causa: o v-if e o v-for estão no mesmo elemento. No Vue 3 o v-if roda primeiro, então o animal ainda não existe quando ele lê animal.disponivel.
+
+Correção: tirei o v-if do li e coloquei o filtro dos disponíveis dentro do computed.
 
 ```vue
 <li v-for="animal in filtrados" :key="animal.id">
@@ -169,40 +180,56 @@ const filtrados = computed(() =>
 ```
 
 ### Problema 2
-- **Linha:** 11
-- **O que observei** (tela e console): a tela ficou presa em "Carregando..." e o console mostrou `Uncaught TypeError: animais.value.filter is not a function`.
-- **Causa:** `resposta.json()` devolve uma Promise e faltou o `await`. `animais.value` recebeu a Promise em vez do array.
-- **Correção:**
+
+Linha: 11
+
+O que observei: a tela ficou parada em "Carregando..." e no console deu "Uncaught TypeError: animais.value.filter is not a function".
+
+Causa: o resposta.json() devolve uma promessa e faltou o await. O animais.value recebeu a promessa em vez da lista.
+
+Correção:
 
 ```js
 const dados = await resposta.json()
 ```
 
 ### Problema 3
-- **Linha:** 22
-- **O que observei** (tela e console): a lista apareceu, mas o texto ficou "Mostrando 3 de animais", sem o total. Não houve erro no console.
-- **Causa:** `animais` é uma `ref`, então dentro do script o array está em `animais.value`. `animais.length` é `undefined`.
-- **Correção:**
+
+Linha: 22
+
+O que observei: a lista apareceu mas o texto ficou "Mostrando 3 de animais", sem o total. Não deu erro no console.
+
+Causa: animais é uma ref, então no script a lista fica em animais.value. O animais.length dá undefined.
+
+Correção:
 
 ```js
 const total = computed(() => animais.value.length)
 ```
 
 ### Problema 4
-- **Linha:** 29
-- **O que observei** (tela e console): digitar "mia" no campo de busca não mudava a lista, que continuava com 3 animais. Sem erro no console.
-- **Causa:** `:value="busca"` só leva o valor da ref para o input (um sentido). O que o usuário digita nunca volta para `busca`.
-- **Correção:**
+
+Linha: 29
+
+O que observei: digitei "mia" no campo de busca e a lista não mudou, continuou com 3 animais. Não deu erro no console.
+
+Causa: o :value="busca" só leva o valor da ref para o input. O que eu digito nunca volta para a variável busca.
+
+Correção:
 
 ```vue
 <input id="busca" v-model="busca" />
 ```
 
 ### Problema 5
-- **Linha:** 18
-- **O que observei** (tela e console): ao escolher "Gato" no select, a lista mostrava `Thor (Gato)`, e ao escolher "Cachorro", `Mia (Cachorro)`. Os dados originais eram alterados e o filtro não filtrava. Sem erro no console.
-- **Causa:** `(a.especie = especie.value)` usa `=` (atribuição) em vez de `===` (comparação). A atribuição sobrescreve a espécie de cada animal e devolve um valor verdadeiro, então todos passam no filtro.
-- **Correção:**
+
+Linha: 18
+
+O que observei: quando escolhi "Gato" no select a lista mostrou Thor (Gato), e quando escolhi "Cachorro" mostrou Mia (Cachorro). Ou seja, o filtro não filtrava e ainda mudava os dados. Não deu erro no console.
+
+Causa: o (a.especie = especie.value) usa um = só, que é atribuição, e não === que compara. A atribuição troca a espécie de cada animal e devolve um valor verdadeiro, então todo mundo passa no filtro.
+
+Correção:
 
 ```js
 .filter(a => especie.value === 'Todas' || a.especie === especie.value)
@@ -212,6 +239,8 @@ const total = computed(() => animais.value.length)
 
 ## Declaração de uso de IA
 
-- **Ferramentas usadas:** Claude (Claude Code, da Anthropic).
-- **Para quê:** montar a estrutura do projeto (Vue 3, Vite, Router e Pinia), escrever os componentes, a store, o CSS, o `vercel.json`, a documentação, e ajudar a investigar e corrigir os 5 problemas da Parte 3.
-- **O que eu conferi ou mudei no que a IA gerou:** PREENCHA COM SUAS PALAVRAS o que você leu, testou e alterou. Exemplo: rodei o projeto, testei o cadastro com título vazio, abri /item/2, /item/999 e /abc, e entendi cada trecho colado acima.
+Ferramentas usadas: Claude (Claude Code, da Anthropic).
+
+Para quê: montar a estrutura do projeto com Vue 3, Vite, Router e Pinia, escrever os componentes, a store, o CSS e o vercel.json, e ajudar a achar e corrigir os 5 problemas da Parte 3.
+
+O que eu conferi ou mudei no que a IA gerou: PREENCHA COM SUAS PALAVRAS.

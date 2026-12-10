@@ -1,11 +1,11 @@
 # Livros da Biblioteca
 
-Atividade de Recuperação — Frameworks Front-End (Vue.js) · 2º ADS · Prof. Wesley Fioreze
+Atividade de Recuperação, Frameworks Front-End (Vue.js) · 2º ADS · Prof. Wesley Fioreze
 
 - **Nome:** Micael Silva Domiciano
 - **RA:** 26180663
 - **Tema:** Livros da biblioteca (titulo, autor, genero, emprestado; filtro por genero)
-- **Repositório (GitHub):** COLE AQUI O LINK DO REPOSITÓRIO
+- **Repositório (GitHub):** https://github.com/micaelsd07/livros-biblioteca
 - **Site (Vercel):** https://livros-biblioteca.vercel.app
 
 ## Tecnologias

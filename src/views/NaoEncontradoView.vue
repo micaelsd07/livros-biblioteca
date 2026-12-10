@@ -4,7 +4,7 @@ import { RouterLink } from 'vue-router'
 
 <template>
   <section>
-    <h2>404 — Página não encontrada</h2>
+    <h2>404: Página não encontrada</h2>
     <p>O endereço que você abriu não existe.</p>
     <RouterLink to="/">Ir para a lista</RouterLink>
   </section>
