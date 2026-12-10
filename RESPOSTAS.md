@@ -4,7 +4,7 @@
 - **RA:** 26180663
 - **Tema:** Livros da biblioteca
 - **Repositório (GitHub):** COLE AQUI O LINK DO REPOSITÓRIO
-- **Site (Vercel):** COLE AQUI O LINK DO SITE
+- **Site (Vercel):** https://livros-biblioteca.vercel.app
 
 ---
 

@@ -6,7 +6,7 @@ Atividade de Recuperação — Frameworks Front-End (Vue.js) · 2º ADS · Prof.
 - **RA:** 26180663
 - **Tema:** Livros da biblioteca (titulo, autor, genero, emprestado; filtro por genero)
 - **Repositório (GitHub):** COLE AQUI O LINK DO REPOSITÓRIO
-- **Site (Vercel):** COLE AQUI O LINK DO SITE
+- **Site (Vercel):** https://livros-biblioteca.vercel.app
 
 ## Tecnologias
 
