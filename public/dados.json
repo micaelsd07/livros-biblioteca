@@ -1,0 +1,10 @@
+[
+  { "id": 1, "titulo": "Dom Casmurro", "autor": "Machado de Assis", "genero": "Romance", "emprestado": false },
+  { "id": 2, "titulo": "O Hobbit", "autor": "J. R. R. Tolkien", "genero": "Fantasia", "emprestado": true },
+  { "id": 3, "titulo": "1984", "autor": "George Orwell", "genero": "Ficção científica", "emprestado": false },
+  { "id": 4, "titulo": "Capitães da Areia", "autor": "Jorge Amado", "genero": "Romance", "emprestado": true },
+  { "id": 5, "titulo": "Duna", "autor": "Frank Herbert", "genero": "Ficção científica", "emprestado": false },
+  { "id": 6, "titulo": "O Senhor dos Anéis", "autor": "J. R. R. Tolkien", "genero": "Fantasia", "emprestado": false },
+  { "id": 7, "titulo": "Memórias Póstumas de Brás Cubas", "autor": "Machado de Assis", "genero": "Romance", "emprestado": false },
+  { "id": 8, "titulo": "Sapiens", "autor": "Yuval Noah Harari", "genero": "História", "emprestado": true }
+]
